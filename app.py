@@ -3,14 +3,12 @@ import streamlit as st
 import config
 from database import db
 
-# Page configuration
 st.set_page_config(
     page_title="Edge AI Camera",
     page_icon="📷",
     layout="wide"
 )
 
-# Custom styling
 st.markdown("""
 <style>
 [data-testid="stMetric"] {
@@ -25,29 +23,26 @@ st.markdown("""
 # Initialize database
 db.init()
 
-# Sidebar
 st.sidebar.title("EDGE AI CAMERA")
-st.sidebar.caption("Real-Time Person and Pet Detection")
+st.sidebar.caption("Person and Pet Detection")
 
-# Application pages
+# Page navigation
 pages = [
-    ("dashboard", "Dashboard"),
-    ("live", "Live Camera"),
-    ("image", "Image Detection"),
-    ("video", "Video Detection"),
-    ("search", "Search Images by Date"),
-    ("history", "Detection History")
+    ("dashboard.py", "Dashboard"),
+    ("live.py", "Live Camera"),
+    ("image.py", "Image Detection"),
+    ("video.py", "Video Detection"),
+    ("search.py", "Search Images by Date"),
+    ("history.py", "Detection History")
 ]
 
-# Navigation
 navigation_pages = [
     st.Page(
-        f"views/{file}.py",
+        file,
         title=title,
-        default=(file == "search")
+        default=(file == "search.py")
     )
     for file, title in pages
 ]
 
 st.navigation(navigation_pages).run()
-
